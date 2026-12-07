@@ -1,0 +1,35 @@
+<!--defines the robot model-->
+<mujoco model="two_link_arm">
+<!--specifying rainds as angular unit as in kinematics-->
+<compiler angle="radian"/>
+<!--to make it simplir for simulation and the steps for second since its at 500 for simplicity-->
+<option gravity="0 0 0" timestep="0.002"/> 
+<!--defining the enviroment for simu-->
+<worldbody>
+<!--obstacle-->
+<geom name="obstacle" type="sphere" pos="0.75 1.25 0" size="0.15" rgba="0 0 1 1" />
+<!-- for xyz coordinates-->
+<body name="link1" pos="0 0 0">
+<!--define joint as a hinge and allow it to rotate on z-->
+<joint name="joint1" type="hinge" pos="0 0 0" axis="0 0 1"/>
+<!--set the link to the color green with the lenght, and radius-->
+<geom name="arm1" type="capsule" fromto="0 0 0 1 0 0" size="0.04" rgba="0 1 0 1"/>
+<!--position at the end of link1 for link2-->
+<body name="link2" pos="1 0 0">
+<!-- defines joint as a hinge and lets it rotate on z-->
+<joint name="joint2" type="hinge" pos="0 0 0" axis="0 0 1"/>
+<!-- set color to red and same dimensions as link2-->
+<geom name="arm2" type="capsule" fromto="0 0 0 1 0 0" size="0.04" rgba="1 0 0 1"/>
+<!--set the sphere as yellow to know the end of link2 and actual position in simu-->
+<site name="end effector" type="sphere" pos="1 0 0" size="0.05" rgba=" 1 1 0 1" />
+</body>
+</body>
+</worldbody>
+<!--defines actuators for torque calculate for each joint-->
+<actuator>
+<!--torque to joint 1 with motor1 using gear ratio of 1-->
+<motor name="motor1" joint="joint1" gear="1"/>
+<!-- same thing as joint 1-->
+<motor name="motor2" joint="joint2" gear="1"/>
+</actuator>
+</mujoco>
